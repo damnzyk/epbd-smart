@@ -7,7 +7,7 @@ import { serverEnv } from "@/lib/env";
  * checked who is asking (e.g. parent server actions filtering by the session's student_id).
  */
 export function createServiceClient() {
-  return createClient(serverEnv.NEXT_PUBLIC_SUPABASE_URL, serverEnv.SUPABASE_SECRET_KEY, {
+  return createClient(serverEnv().NEXT_PUBLIC_SUPABASE_URL, serverEnv().SUPABASE_SECRET_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

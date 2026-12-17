@@ -11,8 +11,8 @@ administration and the PPD ICT Unit approve it. See `SPEC.md` (project files) fo
 
 ## Build stages
 
-1. Project, Supabase schema, RLS and seed  ← this commit
-2. Parent flow (QR, login, session, lockout) and parent screens
+1. Project, Supabase schema, RLS and seed  ✓
+2. Parent flow (QR, login, session, lockout) and parent screens  ✓
 3. Teacher screens and CSV export
 4. Admin screens, class QR and audit log
 5. Acceptance tests, deploy to Vercel
@@ -25,6 +25,7 @@ cp .env.example .env.local   # fill in the secrets; never commit or share this f
 npm run db:push              # apply supabase/migrations to the Supabase project
 npm run db:seed -- --reset   # WIPES app tables, loads fake pilot data, creates 2 fake staff accounts
 npm run db:check             # verify RLS with the public key
+npm run check:parent         # verify parent login, lockout and data isolation
 npm run dev
 ```
 
@@ -39,6 +40,16 @@ npm run dev
   `ic_hash` columns are not readable by any logged-in user.
 - `login_attempts` is server-only; `audit_log` is append-only for staff and readable by admins.
 
+## Parent flow (Stage 2)
+
+- `/k/<token>`: class QR landing page. Unknown or rotated tokens show "QR ini tidak sah".
+- Login is a Server Action (POST). Child IC + guardian IC are hashed and matched in that class only;
+  blocked guardians fail with the same generic message.
+- 5 failures lock for 15 minutes, counted per child IC and per IP (both stored as hashes).
+- Session: signed httpOnly/Secure/SameSite=Lax cookie holding only `student_id` + `guardian_id`;
+  30-minute idle timeout refreshed by `src/proxy.ts`. All parent data is loaded server-side by that id.
+- Every login and record view is written to `audit_log`.
+
 ## Layout
 
 | Path | Purpose |
@@ -49,3 +60,5 @@ npm run dev
 | `scripts/check-rls.ts` | Live RLS checks using the publishable key |
 | `src/lib/ic.ts` | IC normalisation and hashing |
 | `src/lib/supabase/` | Staff (RLS) and service-role clients, server-only |
+| `src/lib/parent/` | Parent login, session, data access and actions |
+| `scripts/check-parent.ts` | Parent flow checks (acceptance tests 1-3) |

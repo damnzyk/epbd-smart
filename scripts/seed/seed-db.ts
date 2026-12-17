@@ -56,7 +56,9 @@ export async function seedDatabase(db: ClientBase, opts: SeedOptions): Promise<v
   try {
     await db.query(`truncate ${APP_TABLES.map((t) => `public.${t}`).join(", ")} restart identity cascade`);
 
-    const school = await db.query<{ id: string }>("insert into public.schools (name) values ($1) returning id", [SCHOOL_NAME]);
+    const school = await db.query<{ id: string }>("insert into public.schools (name) values ($1) returning id", [
+      SCHOOL_NAME,
+    ]);
     const schoolId = school.rows[0].id;
 
     const classIds: Record<string, string> = {};
@@ -71,10 +73,10 @@ export async function seedDatabase(db: ClientBase, opts: SeedOptions): Promise<v
     const subjectIds: Record<string, string> = {};
     const standardIds: Record<string, string> = {};
     for (const subject of SUBJECTS) {
-      const s = await db.query<{ id: string }>("insert into public.subjects (code, name) values ($1, $2) returning id", [
-        subject.code,
-        subject.name,
-      ]);
+      const s = await db.query<{ id: string }>(
+        "insert into public.subjects (code, name) values ($1, $2) returning id",
+        [subject.code, subject.name],
+      );
       subjectIds[subject.code] = s.rows[0].id;
 
       const std = STANDARDS[subject.code];
@@ -146,7 +148,15 @@ export async function seedDatabase(db: ClientBase, opts: SeedOptions): Promise<v
           await db.query(
             `insert into public.tp_records (student_id, subject_id, standard_id, tp, note, teacher_id, recorded_at)
              values ($1, $2, $3, $4, $5, $6, $7)`,
-            [studentId, subjectIds[subject.code], standardIds[subject.code], tp, sampleNote(tp, dateIndex), opts.guruId, recordedAt],
+            [
+              studentId,
+              subjectIds[subject.code],
+              standardIds[subject.code],
+              tp,
+              sampleNote(tp, dateIndex),
+              opts.guruId,
+              recordedAt,
+            ],
           );
         }
       }

@@ -41,7 +41,10 @@ async function main() {
 
   // 2. Teacher view.
   const guru = newClient();
-  const login = await guru.auth.signInWithPassword({ email: STAFF.guru.email, password: requireEnv("SEED_GURU_PASSWORD") });
+  const login = await guru.auth.signInWithPassword({
+    email: STAFF.guru.email,
+    password: requireEnv("SEED_GURU_PASSWORD"),
+  });
   if (login.error) throw new Error(`Guru login failed: ${login.error.message}`);
   const guruId = login.data.user.id;
 

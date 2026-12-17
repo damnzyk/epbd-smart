@@ -48,7 +48,10 @@ export const TP_DESCRIPTORS: Record<number, string> = {
 };
 
 /** One sample standard per subject, with a sample rubric for TP1-TP6. */
-export const STANDARDS: Record<SubjectCode, { code: string; title: string; rubric: [string, string, string, string, string, string] }> = {
+export const STANDARDS: Record<
+  SubjectCode,
+  { code: string; title: string; rubric: [string, string, string, string, string, string] }
+> = {
   SJ: {
     code: "5.2",
     title: "Sistem pemerintahan Kerajaan Alam Melayu",
@@ -113,9 +116,18 @@ export const STANDARDS: Record<SubjectCode, { code: string; title: string; rubri
 
 export const ACTIVITY_SUGGESTIONS: Record<SubjectCode, Record<"low" | "mid" | "high", string[]>> = {
   SJ: {
-    low: ["Tonton dokumentari pendek tentang Kesultanan Melayu Melaka bersama anak dan bincangkan.", "Minta anak terangkan maksud 'sultan' dan 'pembesar' dengan perkataan sendiri."],
-    mid: ["Bantu anak lukis carta struktur pemerintahan Kerajaan Alam Melayu.", "Lawati muzium atau tapak sejarah berhampiran pada hujung minggu."],
-    high: ["Ajak anak bandingkan sistem pemerintahan dahulu dengan sistem hari ini.", "Galakkan anak tulis karangan pendek tentang tokoh sejarah kegemaran."],
+    low: [
+      "Tonton dokumentari pendek tentang Kesultanan Melayu Melaka bersama anak dan bincangkan.",
+      "Minta anak terangkan maksud 'sultan' dan 'pembesar' dengan perkataan sendiri.",
+    ],
+    mid: [
+      "Bantu anak lukis carta struktur pemerintahan Kerajaan Alam Melayu.",
+      "Lawati muzium atau tapak sejarah berhampiran pada hujung minggu.",
+    ],
+    high: [
+      "Ajak anak bandingkan sistem pemerintahan dahulu dengan sistem hari ini.",
+      "Galakkan anak tulis karangan pendek tentang tokoh sejarah kegemaran.",
+    ],
   },
   BM: {
     low: ["Baca buku cerita pendek bersama anak selama 15 minit setiap hari."],
