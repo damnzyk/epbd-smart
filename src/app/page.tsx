@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 const NOTICES: Record<string, string> = {
@@ -23,6 +24,9 @@ export default function Home({ searchParams }: PageProps<"/">) {
         melihat perkembangan anak anda.
       </p>
       <p className="text-sm text-slate-500">Aplikasi ini dalam fasa rintis dan hanya menggunakan data rekaan.</p>
+      <Link href="/log-masuk" className="text-sm text-slate-600 underline">
+        Log masuk guru
+      </Link>
     </main>
   );
 }

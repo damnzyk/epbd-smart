@@ -12,7 +12,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "db:check": "tsx scripts/check-rls.ts",
     "check:parent": "tsx --conditions=react-server scripts/check-parent.ts",
-    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"scripts/**/*.ts\""
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"scripts/**/*.ts\"",
+    "check:teacher": "tsx --conditions=react-server scripts/check-teacher.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

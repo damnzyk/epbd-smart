@@ -13,7 +13,7 @@ administration and the PPD ICT Unit approve it. See `SPEC.md` (project files) fo
 
 1. Project, Supabase schema, RLS and seed  ✓
 2. Parent flow (QR, login, session, lockout) and parent screens  ✓
-3. Teacher screens and CSV export
+3. Teacher screens and CSV export  ✓
 4. Admin screens, class QR and audit log
 5. Acceptance tests, deploy to Vercel
 
@@ -26,6 +26,7 @@ npm run db:push              # apply supabase/migrations to the Supabase project
 npm run db:seed -- --reset   # WIPES app tables, loads fake pilot data, creates 2 fake staff accounts
 npm run db:check             # verify RLS with the public key
 npm run check:parent         # verify parent login, lockout and data isolation
+npm run check:teacher        # verify teacher recording, assignment limits and CSV export
 npm run dev
 ```
 
@@ -50,6 +51,16 @@ npm run dev
   30-minute idle timeout refreshed by `src/proxy.ts`. All parent data is loaded server-side by that id.
 - Every login and record view is written to `audit_log`.
 
+## Teacher flow (Stage 3)
+
+- `/log-masuk`: Supabase Auth email + password. Only accounts with a `teachers` row get in.
+- `/guru`: class + subject pairs assigned to the teacher (admins see every pair).
+- `/guru/<class>/<subject>`: pupils with today's status and last TP; CSV export link.
+- `/guru/<class>/<subject>/<pupil>`: TP1-TP6 rubric buttons, optional note, save, jumps to the next pupil.
+- `/guru/<class>/<subject>/eksport`: CSV (UTF-8 BOM) in the PBD template, latest record per pupil and standard.
+- All teacher reads/writes use the teacher's own Supabase session, so RLS enforces assignments.
+  Staff logins, class views, pupil views, records and exports go to `audit_log`.
+
 ## Layout
 
 | Path | Purpose |
@@ -62,3 +73,5 @@ npm run dev
 | `src/lib/supabase/` | Staff (RLS) and service-role clients, server-only |
 | `src/lib/parent/` | Parent login, session, data access and actions |
 | `scripts/check-parent.ts` | Parent flow checks (acceptance tests 1-3) |
+| `src/lib/staff/` | Staff login, teacher data access, CSV export |
+| `scripts/check-teacher.ts` | Teacher flow checks (acceptance tests 4, 6, 8) |
